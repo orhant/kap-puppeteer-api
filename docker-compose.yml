@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  puppeteer-api:
+    build: .
+    image: your-username/puppeteer-api:3.0.0
+    container_name: puppeteer-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - SALT=${SALT:-change-this-in-production}
+      - USER_AGENT=${USER_AGENT:-PuppeteerAPI/3.0.0}
+      - NODE_ENV=${NODE_ENV:-production}
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional: Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    container_name: puppeteer-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - puppeteer-api
+    profiles:
+      - with-nginx
+
+  # Optional: Redis for caching
+  redis:
+    image: redis:alpine
+    container_name: puppeteer-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    profiles:
+      - with-cache
+
+volumes:
+  redis_data:
+
+networks:
+  default:
+    name: puppeteer-network
