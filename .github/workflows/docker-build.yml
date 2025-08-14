@@ -9,7 +9,7 @@ on:
 
 env:
   REGISTRY: docker.io
-  IMAGE_NAME: your-username/puppeteer-api
+  IMAGE_NAME: orhant/kap-puppeteer-api
 
 jobs:
   test:

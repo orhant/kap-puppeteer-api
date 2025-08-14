@@ -1,7 +1,7 @@
 # Puppeteer API v3.0.0 - Development & Deployment Helper
 
 # Variables
-IMAGE_NAME := your-username/puppeteer-api
+IMAGE_NAME := orhant/kap-puppeteer-api
 VERSION := 3.0.0
 CONTAINER_NAME := puppeteer-api
 

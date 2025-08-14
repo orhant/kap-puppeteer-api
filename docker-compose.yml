@@ -3,7 +3,7 @@ version: '3.8'
 services:
   puppeteer-api:
     build: .
-    image: your-username/puppeteer-api:3.0.0
+    image: orhant/kap-puppeteer-api:3.0.0
     container_name: puppeteer-api
     restart: unless-stopped
     ports:

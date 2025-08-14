@@ -70,7 +70,7 @@ docker run -d \
   --name puppeteer-api \
   -e "SALT=your-secret-salt-here" \
   -e "USER_AGENT=MyApp/1.0" \
-  your-username/puppeteer-api:3.0.0
+  orhant/kap-puppeteer-api:3.0.0
 ```
 
 ### ⚡ Quick Test
@@ -93,7 +93,7 @@ curl -X POST http://localhost:8000/render \
 version: '3.8'
 services:
   puppeteer-api:
-    image: your-username/puppeteer-api:3.0.0
+    image: orhant/kap-puppeteer-api:3.0.0
     container_name: puppeteer-api
     restart: unless-stopped
     ports:
@@ -370,43 +370,43 @@ All API features are available via CLI using temporary Docker containers.
 
 ```bash
 # Fetch full page
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer fetch http://example.com
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer fetch http://example.com
 
 # Scrape with selector
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer scrape -s "h1" http://example.com
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer scrape -s "h1" http://example.com
 ```
 
 ### PDF Generation
 
 ```bash
 # Generate PDF
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer pdf http://example.com -o page.pdf
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer pdf http://example.com -o page.pdf
 
 # Custom format
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer pdf http://example.com -f A3 -o page.pdf
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer pdf http://example.com -f A3 -o page.pdf
 ```
 
 ### Screenshots
 
 ```bash
 # Take screenshot
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer screenshot http://example.com -o screenshot.png
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer screenshot http://example.com -o screenshot.png
 
 # Custom dimensions
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer screenshot http://example.com -w 1280 -h 720 -o screenshot.png
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer screenshot http://example.com -w 1280 -h 720 -o screenshot.png
 
 # Full page screenshot
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer screenshot http://example.com --fullpage -o fullpage.png
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer screenshot http://example.com --fullpage -o fullpage.png
 ```
 
 ### NestJS Rendering
 
 ```bash
 # Render NestJS app
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer render-nestjs http://localhost:3000
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer render-nestjs http://localhost:3000
 
 # With custom options
-docker run --rm your-username/puppeteer-api:3.0.0 puppeteer render-nestjs http://localhost:3000 \
+docker run --rm orhant/kap-puppeteer-api:3.0.0 puppeteer render-nestjs http://localhost:3000 \
   --wait-for ".app-loaded" --timeout 30000 --json
 ```
 
@@ -556,14 +556,14 @@ func main() {
 
 ```bash
 # Clone repository
-git clone https://github.com/your-username/docker-puppeteer-api.git
-cd docker-puppeteer-api
+git clone https://github.com/orhant/kap-puppeteer-api.git
+cd kap-puppeteer-api
 
 # Build image
-docker build -t your-username/puppeteer-api:3.0.0 .
+docker build -t orhant/kap-puppeteer-api:3.0.0 .
 
 # Run locally
-docker run -d -p 8000:8000 -e "SALT=dev-salt" your-username/puppeteer-api:3.0.0
+docker run -d -p 8000:8000 -e "SALT=dev-salt" orhant/kap-puppeteer-api:3.0.0
 
 # Test endpoints
 curl http://localhost:8000/health
@@ -574,8 +574,8 @@ curl http://localhost:8000/health
 ```bash
 # Multi-platform build
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t your-username/puppeteer-api:3.0.0 \
-  -t your-username/puppeteer-api:latest \
+  -t orhant/kap-puppeteer-api:3.0.0 \
+  -t orhant/kap-puppeteer-api:latest \
   --push .
 ```
 
@@ -583,11 +583,11 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ```bash
 # Tag for Docker Hub
-docker tag your-username/puppeteer-api:3.0.0 your-username/puppeteer-api:latest
+docker tag orhant/kap-puppeteer-api:3.0.0 orhant/kap-puppeteer-api:latest
 
 # Push to Docker Hub
-docker push your-username/puppeteer-api:3.0.0
-docker push your-username/puppeteer-api:latest
+docker push orhant/kap-puppeteer-api:3.0.0
+docker push orhant/kap-puppeteer-api:latest
 ```
 
 ### Environment-specific Configurations
